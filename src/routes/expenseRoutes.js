@@ -1,0 +1,11 @@
+﻿import { Router } from "express";
+import { requireAdminOnly } from "../middleware/auth.js";
+import { listExpenses, getExpenseSummary, createExpense, updateExpense, deleteExpense } from "../controllers/expenseController.js";
+const router = Router();
+router.use(requireAdminOnly);
+router.get("/", listExpenses);
+router.get("/summary", getExpenseSummary);
+router.post("/", createExpense);
+router.put("/:id", updateExpense);
+router.delete("/:id", deleteExpense);
+export default router;

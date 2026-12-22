@@ -1,0 +1,13 @@
+﻿import { Router } from "express";
+import { requireAdminOnly } from "../middleware/auth.js";
+import { listSalaryProfiles, createSalaryProfile, updateSalaryProfile, deleteSalaryProfile, listSalaryPayments, createSalaryPayment, deleteSalaryPayment } from "../controllers/salaryController.js";
+const router = Router();
+router.use(requireAdminOnly);
+router.get("/profiles", listSalaryProfiles);
+router.post("/profiles", createSalaryProfile);
+router.put("/profiles/:id", updateSalaryProfile);
+router.delete("/profiles/:id", deleteSalaryProfile);
+router.get("/payments", listSalaryPayments);
+router.post("/payments", createSalaryPayment);
+router.delete("/payments/:id", deleteSalaryPayment);
+export default router;

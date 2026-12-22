@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { requireAdmin, requireAdminOnly } from "../middleware/auth.js";
+import { listCustomers, getCustomer, createCustomer, updateCustomer, deleteCustomer, deleteCustomerRecord } from "../controllers/customerController.js";
+const router = Router();
+router.use(requireAdmin);
+router.get("/", listCustomers);
+router.post("/delete-record", requireAdminOnly, deleteCustomerRecord);
+router.get("/:id", getCustomer);
+router.post("/", createCustomer);
+router.put("/:id", updateCustomer);
+router.delete("/:id", deleteCustomer);
+export default router;

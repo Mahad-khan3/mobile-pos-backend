@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { requireAdminOnly } from "../middleware/auth.js";
+import { listPurchases, createPurchase, updatePurchase, deletePurchase } from "../controllers/purchaseController.js";
+const router = Router();
+router.use(requireAdminOnly);
+router.get("/", listPurchases);
+router.post("/", createPurchase);
+router.put("/:id", updatePurchase);
+router.delete("/:id", deletePurchase);
+export default router;

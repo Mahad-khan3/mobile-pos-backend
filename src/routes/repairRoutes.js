@@ -1,0 +1,10 @@
+﻿import { Router } from "express";
+import { requireAdmin } from "../middleware/auth.js";
+import { listRepairs, createRepair, updateRepair, deleteRepair } from "../controllers/repairController.js";
+const router = Router();
+router.use(requireAdmin);
+router.get("/", listRepairs);
+router.post("/", createRepair);
+router.put("/:id", updateRepair);
+router.delete("/:id", deleteRepair);
+export default router;

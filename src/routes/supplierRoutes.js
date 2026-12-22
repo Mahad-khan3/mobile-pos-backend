@@ -1,0 +1,16 @@
+﻿import { Router } from "express";
+import { requireAdmin } from "../middleware/auth.js";
+import { listSuppliers, createSupplier, updateSupplier, deleteSupplier, getSupplierReport, getSupplier, getSupplierProfile, addSupplierPayment, listSupplierPayments, deleteSupplierPayment } from "../controllers/supplierController.js";
+const router = Router();
+router.use(requireAdmin);
+router.get("/", listSuppliers);
+router.get("/report/summary", getSupplierReport);
+router.get("/payments/list", listSupplierPayments);
+router.post("/payments", addSupplierPayment);
+router.delete("/payments/:id", deleteSupplierPayment);
+router.get("/:id/profile", getSupplierProfile);
+router.get("/:id", getSupplier);
+router.post("/", createSupplier);
+router.put("/:id", updateSupplier);
+router.delete("/:id", deleteSupplier);
+export default router;
